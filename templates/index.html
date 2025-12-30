@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Twin Health Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* =========================
+   RESET & GLOBAL
+========================= */
+* {
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f6faf7;
+  color: #0f3d2e;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  height: 64px;
+  background: #0f5132;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+}
+
+.navbar .logo {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.navbar nav a {
+  color: #e5f6ee;
+  margin-left: 28px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.layout {
+  display: flex;
+  height: calc(100vh - 64px);
+}
+
+/* =========================
+   LEFT CONTENT
+========================= */
+.content {
+  flex: 1;
+  padding: 60px 80px;
+  overflow-y: auto;
+}
+
+.badge {
+  display: inline-block;
+  background: #d1fae5;
+  color: #065f46;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.content h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.subtitle {
+  max-width: 620px;
+  font-size: 18px;
+  color: #374151;
+  margin: 20px 0 40px;
+}
+
+.stats {
+  display: flex;
+  gap: 60px;
+}
+
+.stats h2 {
+  margin: 0;
+  color: #0f5132;
+}
+
+.stats p {
+  margin-top: 6px;
+  color: #4b5563;
+}
+
+/* =========================
+   CHAT PANEL (RIGHT)
+========================= */
+.chat-panel {
+  width: 380px;
+  background: #0b1220;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #1f2937;
+}
+
+/* Header */
+.chat-header {
+  padding: 16px;
+  background: #020617;
+  color: #e5e7eb;
+  font-weight: 600;
+  border-bottom: 1px solid #1f2937;
+}
+
+/* Messages */
+.chat-messages {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.message {
+  max-width: 85%;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.bot {
+  background: #111827;
+  color: #e5e7eb;
+}
+
+.user {
+  background: #16a34a;
+  color: #ffffff;
+  margin-left: auto;
+}
+
+/* Input */
+.chat-input {
+  display: flex;
+  padding: 14px;
+  border-top: 1px solid #1f2937;
+}
+
+.chat-input input {
+  flex: 1;
+  background: #020617;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  padding: 10px;
+  color: white;
+  outline: none;
+}
+
+.chat-input button {
+  margin-left: 10px;
+  background: #22c55e;
+  border: none;
+  border-radius: 10px;
+  color: #022c22;
+  padding: 0 14px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Scrollbar */
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">Twin Health</div>
+  <nav>
+    <a href="#">Overview</a>
+    <a href="#">Features</a>
+    <a href="#">Science</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+  <!-- LEFT CONTENT -->
+  <main class="content">
+    <span class="badge">AI-Powered Precision Health</span>
+
+    <h1>
+      Reversing Metabolic Diseases with<br>
+      AI Precision
+    </h1>
+
+    <p class="subtitle">
+      Twin Health leverages Whole Body Digital Twin™ technology
+      to reverse Type 2 diabetes, prediabetes, and obesity through
+      personalized metabolic care.
+    </p>
+
+    <div class="stats">
+      <div>
+        <h2>90%+</h2>
+        <p>Clinical Success</p>
+      </div>
+      <div>
+        <h2>AI-Driven</h2>
+        <p>Digital Twin</p>
+      </div>
+      <div>
+        <h2>24×7</h2>
+        <p>Monitoring</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- CHATBOT -->
+  <aside class="chat-panel">
+    <div class="chat-header">🟢 Twin Health Assistant</div>
+
+    <div class="chat-messages" id="messages">
+      <div class="message bot">
+        👋 Hi! I’m the Twin Health Assistant.
+        Ask me about ICAPP, coaching, nutrition, or plans.
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <input id="userInput" placeholder="Message Twin Health..."
+             onkeydown="checkEnter(event)">
+      <button onclick="sendMessage()">➤</button>
+    </div>
+  </aside>
+
+</div>
+
+<script>
+const messagesDiv = document.getElementById("messages");
+const inputField = document.getElementById("userInput");
+
+function addMessage(text, sender) {
+  const msg = document.createElement("div");
+  msg.className = "message " + sender;
+  msg.innerText = text;
+  messagesDiv.appendChild(msg);
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+async function sendMessage() {
+  const text = inputField.value.trim();
+  if (!text) return;
+
+  addMessage(text, "user");
+  inputField.value = "";
+
+  const response = await fetch("/chat", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ message: text })
+  });
+
+  const data = await response.json();
+  addMessage(data.reply, "bot");
+}
+
+function checkEnter(e) {
+  if (e.key === "Enter") sendMessage();
+}
+</script>
+
+</body>
+</html>
